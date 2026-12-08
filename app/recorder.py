@@ -22,9 +22,24 @@ async def record(url, duration_minutes, job_id):
         page = await ctx.new_page()
         await page.goto(url, wait_until="domcontentloaded", timeout=60000)
         await page.wait_for_timeout(5000)
+        for selector in [
+            'input[placeholder*="name" i]',
+            'input[aria-label*="name" i]',
+            'input[type="text"]'
+        ]:
+            try:
+                field = page.locator(selector).first
+                if await field.is_visible():
+                    await field.fill("Meeting Recorder")
+                    break
+            except Exception:
+                pass
         for label in ["Join now", "Ask to join", "Join", "Join from your browser", "Continue"]:
             try:
-                await page.get_by_role("button", name=re.compile(label, re.I)).first.click(timeout=2500)
+                button = page.get_by_role("button", name=re.compile(label, re.I)).first
+                if not await button.is_visible():
+                    button = page.get_by_text(re.compile(label, re.I)).first
+                await button.click(timeout=2500)
                 await page.wait_for_timeout(2000)
             except Exception: pass
         # A waiting-room request needs admission by the host. Give it a short window,
