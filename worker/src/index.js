@@ -12,16 +12,18 @@ export default {
     }
 
     const parts = message.text.trim().split(/\s+/);
-    if (parts[0] !== "/add" || !parts[1]) {
+    const isAdd = parts[0] === "/add";
+    const url = isAdd ? parts[1] : parts[0];
+    const durationArg = isAdd ? parts[2] : parts[1];
+    if (!url) {
       await telegram(env, "sendMessage", { chat_id: message.chat.id, text: "Usage: /add MEETING_URL 180" });
       return new Response("ok");
     }
-    const url = parts[1];
     if (!/^(https:\/\/)?(www\.)?(zoom\.us|meet\.google\.com)\//i.test(url)) {
       await telegram(env, "sendMessage", { chat_id: message.chat.id, text: "Use a Zoom or Google Meet link." });
       return new Response("ok");
     }
-    const duration = Math.max(1, Math.min(Number(parts[2] || 180), 180));
+    const duration = Math.max(1, Math.min(Number(durationArg || 180), 180));
     const jobId = `${Date.now()}-${message.from?.id || "user"}`;
     const dispatch = await fetch(`https://api.github.com/repos/${env.GITHUB_OWNER}/${env.GITHUB_REPO}/dispatches`, {
       method: "POST",
