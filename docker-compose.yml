@@ -1,0 +1,13 @@
+services:
+  bot:
+    build: .
+    env_file: .env
+    volumes:
+      - bot-data:/data
+      - ./secrets:/app/secrets:ro
+    environment:
+      DISPLAY: :99
+    restart: unless-stopped
+    shm_size: "2gb"
+volumes:
+  bot-data:
