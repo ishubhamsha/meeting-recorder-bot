@@ -3,6 +3,6 @@ main = "src/index.js"
 compatibility_date = "2026-12-08"
 
 [vars]
-GITHUB_OWNER = "YOUR_GITHUB_USERNAME"
+GITHUB_OWNER = "ishubhamsha"
 GITHUB_REPO = "meeting-recorder-bot"
 ALLOWED_TELEGRAM_USERS = "YOUR_TELEGRAM_USER_ID"
