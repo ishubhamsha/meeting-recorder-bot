@@ -6,7 +6,10 @@ export default {
     if (!message?.text) return new Response("ok");
 
     const allowed = (env.ALLOWED_TELEGRAM_USERS || "").split(",").map(x => x.trim()).filter(Boolean);
-    if (allowed.length && !allowed.includes(String(message.from?.id))) return new Response("ok");
+    if (!allowed.length || allowed.includes("YOUR_TELEGRAM_USER_ID") || !allowed.includes(String(message.from?.id))) {
+      await telegram(env, "sendMessage", { chat_id: message.chat.id, text: "Bot setup is almost complete. Send the owner Telegram ID to the deployment setup." });
+      return new Response("not configured", { status: 403 });
+    }
 
     const parts = message.text.trim().split(/\s+/);
     if (parts[0] !== "/add" || !parts[1]) {
