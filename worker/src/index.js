@@ -24,7 +24,7 @@ export default {
       await telegram(env, "sendMessage", { chat_id: message.chat.id, text: "Use a Zoom or Google Meet link." });
       return new Response("ok");
     }
-    const duration = Math.max(1, Math.min(Number(durationArg || 180), 180));
+    const duration = durationArg ? Math.max(1, Math.min(Number(durationArg), 360)) : 0;
     const jobId = `${Date.now()}-${message.from?.id || "user"}`;
     const dispatch = await fetch(`https://api.github.com/repos/${env.GITHUB_OWNER}/${env.GITHUB_REPO}/dispatches`, {
       method: "POST",
@@ -35,7 +35,7 @@ export default {
       await telegram(env, "sendMessage", { chat_id: message.chat.id, text: "Could not start the recording workflow." });
       return new Response("github dispatch failed", { status: 502 });
     }
-    await telegram(env, "sendMessage", { chat_id: message.chat.id, text: `Queued recording ${jobId} for ${duration} minutes.` });
+    await telegram(env, "sendMessage", { chat_id: message.chat.id, text: duration ? `Queued recording ${jobId} for ${duration} minutes.` : `Queued recording ${jobId} until the meeting ends.` });
     return new Response("ok");
   }
 };

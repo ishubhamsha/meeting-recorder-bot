@@ -38,3 +38,9 @@ Then send the bot:
 ```text
 /add https://meet.google.com/MEETING_CODE 180
 ```
+
+Omit the duration to record until the meeting ends, with a 360-minute safety cap:
+
+```text
+https://meet.google.com/MEETING_CODE
+```

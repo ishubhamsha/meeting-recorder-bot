@@ -10,7 +10,7 @@ on:
         type: string
       duration:
         required: false
-        default: "180"
+        default: "0"
         type: string
       job_id:
         required: false
@@ -28,7 +28,7 @@ jobs:
       GOOGLE_TOKEN: ${{ github.workspace }}/data/google-token.json
       RECORDINGS_DIR: ${{ github.workspace }}/recordings
       PROFILE_DIR: ${{ github.workspace }}/browser-profile
-      MAX_DURATION_MINUTES: "180"
+      MAX_DURATION_MINUTES: "360"
     steps:
       - uses: actions/checkout@v4
       - name: Install system packages
@@ -53,6 +53,6 @@ jobs:
       - name: Record and upload
         env:
           MEETING_URL: ${{ github.event.client_payload.url || inputs.url }}
-          DURATION: ${{ github.event.client_payload.duration || inputs.duration || '180' }}
+          DURATION: ${{ github.event.client_payload.duration != null && github.event.client_payload.duration || inputs.duration || '0' }}
           JOB_ID: ${{ github.event.client_payload.job_id || inputs.job_id || github.run_id }}
         run: python scripts/run_recording.py
