@@ -1,5 +1,6 @@
-import asyncio, os
+import asyncio, os, sys
 from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from aiogram import Bot
 from app.recorder import record
 from app.drive import upload
