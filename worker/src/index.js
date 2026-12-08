@@ -13,12 +13,13 @@ export default {
 
     const parts = message.text.trim().split(/\s+/);
     const isAdd = parts[0] === "/add";
-    const url = isAdd ? parts[1] : parts[0];
+    const rawUrl = isAdd ? parts[1] : parts[0];
     const durationArg = isAdd ? parts[2] : parts[1];
-    if (!url) {
+    if (!rawUrl) {
       await telegram(env, "sendMessage", { chat_id: message.chat.id, text: "Usage: /add MEETING_URL 180" });
       return new Response("ok");
     }
+    const url = rawUrl.startsWith("http://") || rawUrl.startsWith("https://") ? rawUrl : `https://${rawUrl}`;
     if (!/^(https:\/\/)?(www\.)?(zoom\.us|meet\.google\.com)\//i.test(url)) {
       await telegram(env, "sendMessage", { chat_id: message.chat.id, text: "Use a Zoom or Google Meet link." });
       return new Response("ok");
